@@ -20,7 +20,7 @@
   const DURACION_DIAS = 182;   // 6 meses: plazo recomendado por la CNIL para recordar la elección
   const GA_CADUCIDAD_SEG = 13 * 30 * 86400; // 13 meses: duración máxima de las cookies de medición según la CNIL
 
-  /* ===== Textos en los tres idiomas ===== */
+  /* ===== Textos en cada idioma ===== */
   const TEXTOS = {
     es: {
       titulo: "Usamos cookies",
@@ -41,26 +41,6 @@
       piePolitica: "Política de cookies",
       piePrivacidad: "Política de privacidad",
       pieAviso: "Aviso legal",
-    },
-    eu: {
-      titulo: "Cookieak erabiltzen ditugu",
-      texto: 'Webguneak funtziona dezan beharrezkoak diren cookie propioak erabiltzen ditugu eta, baimena ematen badiguzu, Google Analytics-en analisi-cookieak, nola aurkitzen gaituzun jakiteko: zein herrialde edo hiritatik bisitatzen gaituzun, zein gailu erabiltzen duzun eta zein atal interesatzen zaizkizun. Informazio gehiago <a href="{politica}">cookie-politikan</a>.',
-      aceptar: "Guztiak onartu",
-      rechazar: "Guztiak baztertu",
-      configurar: "Konfiguratu",
-      panelTitulo: "Cookieen konfigurazioa",
-      panelTexto: 'Aukeratu zein cookie onartzen dituzun. Nahi duzunean alda dezakezu zure aukera, orri-oineko «Cookieak konfiguratu» estekatik. <a href="{politica}">Cookie-politika</a>.',
-      necesariasTitulo: "Beharrezkoak",
-      necesariasTexto: "Zure cookie-aukera, hizkuntza eta gaia gordetzen dituzte, eta formularioaren spamaren aurkako babesa ahalbidetzen dute. Horiek gabe webguneak ez du behar bezala funtzionatzen.",
-      siempre: "Beti aktibo",
-      analiticasTitulo: "Analitikoak",
-      analiticasTexto: "Google Analytics-ek modu agregatuan esaten digu zein herrialde, eskualde edo hiritatik bisitatzen gaituzun, zein gailu eta nabigatzailerekin, nola iristen zaren webgunera eta zein atal bisitatzen dituzun. Hobetzen laguntzen digu.",
-      guardar: "Gorde hautapena",
-      cerrar: "Itxi",
-      pieConfig: "Cookieak konfiguratu",
-      piePolitica: "Cookie-politika",
-      piePrivacidad: "Pribatutasun-politika",
-      pieAviso: "Lege-oharra",
     },
     fr: {
       titulo: "Nous utilisons des cookies",

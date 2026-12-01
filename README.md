@@ -1,8 +1,8 @@
 # WEb-Kraken-Components
 
-Web de **Kraken Components** en tres idiomas: castellano, euskera y francés.
+Web de **Kraken Components** en dos idiomas: castellano y francés.
 
-Cada idioma es una página HTML propia, para que Google indexe las tres versiones por separado.
+Cada idioma es una página HTML propia, para que Google indexe cada versión por separado.
 Las páginas se generan con un pequeño script de Node.js (`build.js`) a partir de una sola fuente:
 los textos de cada idioma se editan en un archivo y la estructura HTML en una plantilla común.
 
@@ -30,7 +30,7 @@ node build.js
 Si todo va bien verás:
 
 ```
-✓ 12 páginas generadas en dist/ (es, eu, fr)
+✓ 8 páginas generadas en dist/ (es, fr)
 ```
 
 ## 3. Configuración (antes de publicar)
@@ -47,8 +47,8 @@ Después de cambiar cualquier cosa, vuelve a ejecutar `node build.js`.
 
 ## 4. Ver la web en local
 
-Abre `dist/index.html` con doble clic en el navegador. Las versiones en euskera y francés están en
-`dist/eu/index.html` y `dist/fr/index.html` (o usa el selector ES / EU / FR).
+Abre `dist/index.html` con doble clic en el navegador. La versión en francés está en
+`dist/fr/index.html` (o usa el selector ES / FR).
 
 > Abierta como archivo local (`file://`), el formulario y el captcha pueden no funcionar del todo.
 > Para probarlos, usa un servidor local, por ejemplo: `npx serve dist` y abre la dirección que indique.
@@ -68,7 +68,7 @@ El progreso de cada publicación se ve en la pestaña **Actions** del repositori
 
 Después, en [Google Search Console](https://search.google.com/search-console), añade la propiedad
 `https://jmtomex.github.io/WEb-Kraken-Components/` y envía el sitemap
-(`https://jmtomex.github.io/WEb-Kraken-Components/sitemap.xml`) para que Google descubra las tres versiones.
+(`https://jmtomex.github.io/WEb-Kraken-Components/sitemap.xml`) para que Google descubra las dos versiones.
 
 ### Si algún día tienes dominio propio
 
@@ -92,8 +92,8 @@ Se edita en `src/`, `css/` y `js/`:
 
 | Qué quieres cambiar | Dónde |
 |---|---|
-| Un texto de la portada (en un idioma) | `src/textos/es.js`, `eu.js` o `fr.js` |
-| La estructura o el HTML de la portada (común a los 3 idiomas) | `src/plantillas/index.html` |
+| Un texto de la portada (en un idioma) | `src/textos/es.js` o `fr.js` |
+| La estructura o el HTML de la portada (común a los 2 idiomas) | `src/plantillas/index.html` |
 | La estructura de las páginas legales | `src/plantillas/legal.html` |
 | El texto de una página legal | `src/legal/<idioma>/privacidad.html`, `cookies.html` o `aviso.html` |
 | El dominio, los idiomas o los nombres de los archivos | `src/config.js` |
@@ -107,7 +107,7 @@ En las plantillas, los textos se escriben como marcadores:
 | `{{attr:clave}}` | El mismo texto, preparado para ir dentro de un atributo (`alt`, `aria-label`…) |
 | `{{url:pagina}}` | El enlace a otra página del mismo idioma (`index`, `privacidad`, `cookies`, `aviso`) |
 
-Si añades una clave nueva, añádela en los **tres** archivos de textos. Si falta en alguno,
+Si añades una clave nueva, añádela en los **dos** archivos de textos. Si falta en alguno,
 `node build.js` se detiene y te dice cuál falta y dónde.
 
 ## Estructura del proyecto
@@ -118,8 +118,8 @@ build.js              Generador: node build.js → dist/
 src/
   config.js           Dominio, idiomas y nombres de archivo de cada página
   plantillas/         HTML común (index.html, legal.html) con marcadores {{…}}
-  textos/             Textos de cada idioma (es.js, eu.js, fr.js)
-  legal/es|eu|fr/     Contenido de las páginas legales en cada idioma
+  textos/             Textos de cada idioma (es.js, fr.js)
+  legal/es|fr/        Contenido de las páginas legales en cada idioma
 css/                  Estilos (se copian a dist/)
 js/                   Scripts: formulario, cookies, tema, antispam (se copian a dist/)
 dist/                 Web generada, lista para subir (no editar a mano)

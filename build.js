@@ -6,7 +6,7 @@
    final en dist/, lista para subir al servidor:
 
      dist/index.html, privacidad.html…       → castellano (raíz)
-     dist/eu/index.html, pribatutasuna.html… → euskera
+     dist/fr/index.html, confidentialite.html… → francés
      dist/fr/index.html, confidentialite.html… → francés
      dist/css, dist/js, sitemap.xml, robots.txt
 
@@ -28,7 +28,7 @@ const config = require("./src/config.js");
 const IDIOMAS = Object.keys(config.idiomas);
 const PRINCIPAL = IDIOMAS[0]; // va en la raíz del sitio
 
-// Carpeta de cada idioma dentro del sitio ("" para el principal, "eu/"…)
+// Carpeta de cada idioma dentro del sitio ("" para el principal, "fr/"…)
 const carpeta = (lang) => (lang === PRINCIPAL ? "" : `${lang}/`);
 // Prefijo para subir a la raíz desde una página de ese idioma
 const subir = (lang) => (lang === PRINCIPAL ? "" : "../");

@@ -15,10 +15,9 @@
     if (guardado === "light" || guardado === "dark") raiz.dataset.theme = guardado;
   } catch { /* sin almacenamiento: se usa la preferencia del sistema */ }
 
-  // Etiquetas del botón en los tres idiomas (describen la acción que hará)
+  // Etiquetas del botón en cada idioma (describen la acción que hará)
   const ETIQUETAS = {
     es: { dark: "Activar modo oscuro", light: "Activar modo claro" },
-    eu: { dark: "Modu iluna aktibatu", light: "Modu argia aktibatu" },
     fr: { dark: "Activer le mode sombre", light: "Activer le mode clair" },
   };
 
