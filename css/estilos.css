@@ -251,6 +251,12 @@ section.block { padding: clamp(72px, 11vw, 136px) 0; }
   font-size: clamp(2.4rem, 5.5vw, 4.4rem);
   line-height: 1; letter-spacing: .01em; margin: 0 0 24px;
 }
+/* Primera línea de los títulos de la portada resaltada con el verde de la web
+   (en las páginas legales no se aplica) */
+body:not(.legal) .section-title::first-line {
+  background: var(--accent-strong);
+  color: var(--bg);
+}
 .section-lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; margin: 0 0 48px; }
 
 /* Intro del producto */
