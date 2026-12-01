@@ -6,7 +6,8 @@
    - La elección se guarda 6 meses (recomendación de la CNIL); después se vuelve a preguntar.
    - Las cookies de Google Analytics caducan a los 13 meses como máximo (CNIL).
    - El enlace «Configurar cookies» del pie permite cambiarla siempre.
-   Se usa en todas las páginas: index.html, privacidad.html y cookies.html.
+   Se usa en todas las páginas de todos los idiomas (el idioma es el
+   atributo lang de la página, que pone build.js).
    ========================================================= */
 (function () {
   /* ===== CONFIGURACIÓN =====
@@ -85,7 +86,8 @@
 
   const idioma = () => (TEXTOS[document.documentElement.lang] ? document.documentElement.lang : "es");
   const tx = (clave) => TEXTOS[idioma()][clave] ?? TEXTOS.es[clave];
-  const urlPolitica = () => `cookies.html?lang=${idioma()}`;
+  // Enlace a la política de cookies del mismo idioma: se toma del pie de la página
+  const urlPolitica = () => document.querySelector("a[data-cookies-politica]")?.getAttribute("href") || "cookies.html";
 
   /* ===== Guardar y leer la elección ===== */
   const esHttps = location.protocol === "https:";
@@ -244,8 +246,6 @@
       const [attr, clave] = el.dataset.ckAttr.split(":");
       el.setAttribute(attr, tx(clave));
     });
-    document.querySelectorAll("[data-cookies-politica]").forEach((a) => { a.href = urlPolitica(); });
-    document.querySelectorAll("[data-aviso]").forEach((a) => { a.href = `aviso-legal.html?lang=${idioma()}`; });
   }
 
   function mostrarBanner() { banner.hidden = false; }
@@ -284,9 +284,6 @@
     e.preventDefault();
     abrirConfiguracion();
   });
-
-  // Volver a traducir cuando la página cambie de idioma
-  document.addEventListener("idiomacambiado", traducir);
 
   /* ===== Arranque ===== */
   traducir();

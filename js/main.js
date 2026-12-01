@@ -5,73 +5,16 @@
    ========================================================= */
 const WEB3FORMS_KEY = "TU_ACCESS_KEY";
 
-const IDIOMAS = ["es", "eu", "fr"];
-const STORAGE_LANG = "kraken-idioma";
-let idioma = "es";
+// Cada idioma es una página HTML propia (generada con build.js): el idioma
+// es el de la página y los mensajes del formulario los incrusta el
+// generador en <script id="textos">.
+const idioma = document.documentElement.lang || "es";
+const TEXTOS = JSON.parse(document.getElementById("textos")?.textContent || "{}");
+const t = (clave) => TEXTOS[clave] ?? "";
 
-// Guardar el castellano original del HTML para poder volver a él
-document.querySelectorAll("[data-i18n]").forEach((el) => {
-  I18N.es[el.dataset.i18n] ??= el.innerHTML;
-});
-document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
-  el.dataset.i18nAttr.split(";").forEach((par) => {
-    const [attr, clave] = par.split(":");
-    I18N.es[clave] ??= el.getAttribute(attr);
-  });
-});
-
-// Devuelve el texto traducido (si falta, usa el castellano)
-const t = (clave) => I18N[idioma][clave] ?? I18N.es[clave] ?? "";
-
-function aplicarIdioma(nuevo) {
-  idioma = IDIOMAS.includes(nuevo) ? nuevo : "es";
-  document.documentElement.lang = idioma;
-  document.title = t("meta.title");
-  document.querySelector('meta[name="description"]').content = t("meta.desc");
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.innerHTML = t(el.dataset.i18n); // textos propios y fijos, sin datos del usuario
-  });
-  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
-    el.dataset.i18nAttr.split(";").forEach((par) => {
-      const [attr, clave] = par.split(":");
-      el.setAttribute(attr, t(clave));
-    });
-  });
-  document.querySelectorAll("[data-lang]").forEach((b) => {
-    b.setAttribute("aria-pressed", String(b.dataset.lang === idioma));
-  });
-  document.getElementById("idiomaField").value = t("lang.name");
-  estado(""); // limpiar mensajes del formulario en el idioma anterior
-  Tema.actualizarBoton(); // traducir la etiqueta del botón de tema
-  Antispam.actualizar({ idioma }); // captcha en el mismo idioma
-  document.dispatchEvent(new CustomEvent("idiomacambiado", { detail: idioma })); // aviso de cookies
-
-  // Los enlaces a la política de privacidad abren la versión en el idioma actual
-  document.querySelectorAll("[data-privacidad]").forEach((a) => {
-    a.href = `privacidad.html?lang=${idioma}`;
-  });
-
-  try { localStorage.setItem(STORAGE_LANG, idioma); } catch { /* sin almacenamiento */ }
-}
-
-// Idioma inicial: ?lang=eu en la URL > elección guardada > idioma del navegador > castellano
-function idiomaInicial() {
-  const param = new URLSearchParams(location.search).get("lang");
-  if (IDIOMAS.includes(param)) return param;
-  try {
-    const guardado = localStorage.getItem(STORAGE_LANG);
-    if (IDIOMAS.includes(guardado)) return guardado;
-  } catch { /* sin almacenamiento */ }
-  const nav = (navigator.language || "es").slice(0, 2).toLowerCase();
-  return IDIOMAS.includes(nav) ? nav : "es";
-}
-
-document.querySelectorAll("[data-lang]").forEach((b) => {
-  b.addEventListener("click", () => {
-    aplicarIdioma(b.dataset.lang);
-    Consentimiento.evento("cambio_idioma", { idioma });
-  });
+// Estadística: cambio de idioma con el selector (solo si hay consentimiento)
+document.querySelectorAll(".lang a[hreflang]").forEach((a) => {
+  a.addEventListener("click", () => Consentimiento.evento("cambio_idioma", { idioma: a.hreflang }));
 });
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -200,8 +143,7 @@ contactForm.addEventListener("submit", async (e) => {
       estado(t("msg.ok"), "ok");
       // Estadística: contacto enviado (solo si se aceptaron las cookies analíticas)
       Consentimiento.evento("generate_lead", { tipo_mensaje: datos.tipo, plan: datos.plan || "ninguno", idioma });
-      contactForm.reset();
-      document.getElementById("idiomaField").value = t("lang.name");
+      contactForm.reset(); // el campo oculto del idioma vuelve a su valor del HTML
       actualizarPlan();
     } else {
       estado(t("msg.error"), "error");
@@ -218,10 +160,6 @@ contactForm.addEventListener("submit", async (e) => {
 /* ===== Año automático en el pie ===== */
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* ===== Captcha: se inicia con el idioma y el tema actuales ===== */
-const idiomaDeInicio = idiomaInicial();
-Antispam.iniciar("captcha", { idioma: idiomaDeInicio, tema: Tema.actual() });
+/* ===== Captcha: se inicia con el idioma de la página y el tema actual ===== */
+Antispam.iniciar("captcha", { idioma, tema: Tema.actual() });
 document.addEventListener("temacambiado", (e) => Antispam.actualizar({ tema: e.detail }));
-
-// Aplicar el idioma inicial al final, cuando todo está listo
-aplicarIdioma(idiomaDeInicio);
