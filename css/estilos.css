@@ -319,7 +319,8 @@ section.block { padding: clamp(72px, 11vw, 136px) 0; }
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 30px 26px; box-shadow: var(--shadow);
 }
-.plan--featured { border: 2px solid var(--accent); }
+/* Borde de 2px: se resta 1px al relleno para que el contenido no se desplace */
+.plan--featured { border: 2px solid var(--accent); padding: 29px 25px; }
 .plan__badge {
   position: absolute; top: -13px; left: 26px;
   background: var(--accent); color: #04161a;
@@ -345,6 +346,31 @@ section.block { padding: clamp(72px, 11vw, 136px) 0; }
 .plan li::before {
   content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%;
   background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23009999' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+/* Alineación entre tarjetas con subgrid: todas comparten las mismas 8 filas
+   (nombre, usuarios, descripción, precio, nota, «y además», lista y botón),
+   así cada fila mide lo que la más alta de su línea y los precios quedan a la
+   misma altura aunque las descripciones tengan distinto largo o idioma.
+   Navegadores sin subgrid: se mantiene el diseño en columna de arriba. */
+@supports (grid-template-rows: subgrid) {
+  .plan {
+    display: grid;
+    grid-row: span 8;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+  }
+  .plan__name  { grid-row: 1; }
+  .plan__users { grid-row: 2; }
+  .plan__desc  { grid-row: 3; min-height: 0; }
+  .plan__price { grid-row: 4; }
+  .plan__note  { grid-row: 5; }
+  .plan__extra { grid-row: 6; align-self: start; }
+  .plan ul     { grid-row: 7; }
+  .plan > .btn { grid-row: 8; align-self: end; }
+  /* Plancton no tiene recuadro «y además»: su lista empieza justo debajo de la nota */
+  .plan:not(:has(.plan__extra)) ul { grid-row: 6 / 8; }
 }
 
 /* ===== Contacto ===== */
