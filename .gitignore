@@ -1,0 +1,5 @@
+# Web generada con «node build.js» (GitHub Actions la genera y la publica sola)
+dist/
+
+# Caché local de la herramienta de revisión de diseño
+.impeccable/

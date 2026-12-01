@@ -37,7 +37,7 @@ Si todo va bien verás:
 
 | Qué | Dónde | Cómo obtenerlo |
 |---|---|---|
-| Dominio de la web | `src/config.js` → `dominio` | Tu dominio, sin barra final (p. ej. `https://www.krakencomponents.fr`). Se usa en canonical, hreflang y sitemap. |
+| Dirección de la web | `src/config.js` → `dominio` | Ahora es la de GitHub Pages (`https://jmtomex.github.io/WEb-Kraken-Components`). Si algún día tienes dominio propio, cámbiala aquí, sin barra final. Se usa en canonical, hreflang y sitemap. |
 | Clave del formulario de contacto | `js/main.js` → `WEB3FORMS_KEY` | Gratis en <https://web3forms.com>. Los mensajes llegan al email con el que crees la clave. |
 | Captcha antispam | Panel de Web3Forms (<https://app.web3forms.com>) | Activa hCaptcha en la configuración del formulario. La clave pública ya está en `js/antispam.js`. |
 | Google Analytics (opcional) | `js/cookies.js` → `GA_ID` | analytics.google.com → Administrar → Flujos de datos → Web. Tiene la forma `G-XXXXXXXXXX`. Solo se carga si el visitante acepta las cookies. |
@@ -53,19 +53,35 @@ Abre `dist/index.html` con doble clic en el navegador. Las versiones en euskera 
 > Abierta como archivo local (`file://`), el formulario y el captcha pueden no funcionar del todo.
 > Para probarlos, usa un servidor local, por ejemplo: `npx serve dist` y abre la dirección que indique.
 
-## 5. Publicar
+## 5. Publicar (GitHub Pages, automático)
 
-Sube **el contenido de la carpeta `dist/`** (no la carpeta en sí) a la raíz de tu servidor o hosting:
+La web se publica sola en **<https://jmtomex.github.io/WEb-Kraken-Components/>** cada vez que se
+sube un cambio a la rama `main`. Lo hace la GitHub Action `.github/workflows/deploy.yml`, que
+ejecuta `node build.js` y publica `dist/`. Por eso `dist/` no se sube al repositorio (está en `.gitignore`).
 
-```
-dist/index.html, privacidad.html, cookies.html, aviso-legal.html   → castellano (raíz)
-dist/eu/…                                                           → euskera
-dist/fr/…                                                           → francés
-dist/css/, dist/js/, sitemap.xml, robots.txt
-```
+Configuración en GitHub (solo la primera vez), en el repositorio → **Settings → Pages**:
 
-Después, en [Google Search Console](https://search.google.com/search-console), añade el dominio y envía
-`https://tu-dominio/sitemap.xml` para que Google descubra las tres versiones.
+1. En **Build and deployment → Source**, elige **GitHub Actions**.
+2. En **Custom domain**, déjalo **vacío** (pulsa *Remove* si hay alguno) mientras no tengas dominio propio.
+
+El progreso de cada publicación se ve en la pestaña **Actions** del repositorio.
+
+Después, en [Google Search Console](https://search.google.com/search-console), añade la propiedad
+`https://jmtomex.github.io/WEb-Kraken-Components/` y envía el sitemap
+(`https://jmtomex.github.io/WEb-Kraken-Components/sitemap.xml`) para que Google descubra las tres versiones.
+
+### Si algún día tienes dominio propio
+
+1. Cambia `dominio` en `src/config.js` y sube el cambio.
+2. En **Settings → Pages → Custom domain**, escribe el dominio y guarda.
+3. En el proveedor del dominio, crea cuatro registros `A` para `@` hacia `185.199.108.153`,
+   `185.199.109.153`, `185.199.110.153` y `185.199.111.153`, y un `CNAME` para `www` hacia `jmtomex.github.io`.
+4. Cuando GitHub verifique el dominio, marca **Enforce HTTPS**.
+
+### Otro hosting
+
+También puedes subir **el contenido de `dist/`** (no la carpeta en sí) a la raíz de cualquier
+servidor después de ejecutar `node build.js`.
 
 ---
 
@@ -97,6 +113,7 @@ Si añades una clave nueva, añádela en los **tres** archivos de textos. Si fal
 ## Estructura del proyecto
 
 ```
+.github/workflows/    Publicación automática en GitHub Pages
 build.js              Generador: node build.js → dist/
 src/
   config.js           Dominio, idiomas y nombres de archivo de cada página

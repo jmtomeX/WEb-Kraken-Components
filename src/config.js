@@ -6,7 +6,9 @@
    - paginas: nombre del archivo de cada página en cada idioma.
    ========================================================= */
 module.exports = {
-  dominio: "https://www.tudominio.fr", // CAMBIAR por el dominio real
+  // Sin dominio propio: dirección gratuita de GitHub Pages. Cuando tengas
+  // dominio, ponlo aquí (p. ej. "https://www.midominio.com").
+  dominio: "https://jmtomex.github.io/WEb-Kraken-Components",
 
   idiomas: {
     es: { nombre: "Español", corto: "ES", locale: "es_ES" },
